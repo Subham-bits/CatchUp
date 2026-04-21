@@ -129,7 +129,7 @@ async def websocket_endpoint(websocket: WebSocket, token: str):
 @app.get("/")
 async def root():
     return {
-        "message": "Connecta Signaling Server Running",
+        "message": "CatchUp Signaling Server Running",
         "online": len(manager.users),
     }
 

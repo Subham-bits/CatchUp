@@ -35,6 +35,10 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>CatchUp uses the camera for video calls.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>CatchUp uses the microphone for voice and video calls.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>UILaunchStoryboardName</key>
