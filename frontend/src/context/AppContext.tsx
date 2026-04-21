@@ -158,6 +158,7 @@ export const AppProvider = ({children}: {children: React.ReactNode}) => {
   const myNameRef = useRef(state.myName);
   const routeRef = useRef(state.route);
   const localStreamRef = useRef<MediaStream | null>(state.localStream);
+  const remoteStreamRef = useRef<MediaStream | null>(state.remoteStream);
   const pendingCandidatesRef = useRef<any[]>([]);
 
   useEffect(() => {
@@ -176,6 +177,10 @@ export const AppProvider = ({children}: {children: React.ReactNode}) => {
     localStreamRef.current = state.localStream;
   }, [state.localStream]);
 
+  useEffect(() => {
+    remoteStreamRef.current = state.remoteStream;
+  }, [state.remoteStream]);
+
   const closePeerConnection = useCallback(() => {
     pendingCandidatesRef.current = [];
     pcRef.current?.close();
@@ -184,8 +189,8 @@ export const AppProvider = ({children}: {children: React.ReactNode}) => {
 
   const cleanupStreams = useCallback(() => {
     localStreamRef.current?.getTracks().forEach(track => track.stop());
-    state.remoteStream?.getTracks().forEach(track => track.stop());
-  }, [state.remoteStream]);
+    remoteStreamRef.current?.getTracks().forEach(track => track.stop());
+  }, []);
 
   const sendSignal = useCallback((message: Record<string, unknown>) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
